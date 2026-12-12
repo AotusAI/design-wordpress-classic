@@ -1,0 +1,14 @@
+{
+  "adapter": "wordpress-classic",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "title",
+          "expect": "template-parts/content.php:1"
+        }
+      ]
+    }
+  ]
+}

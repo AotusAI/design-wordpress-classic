@@ -1,0 +1,128 @@
+{
+  "id": "wordpress-classic",
+  "name": "WordPress (classic theme)",
+  "version": "1.0.0",
+  "tier": 2,
+  "beats": [
+    "html-tailwind"
+  ],
+  "description": "Classic WordPress themes with PHP templates.",
+  "detect": {
+    "files": [
+      "wp-content/themes/*/functions.php",
+      "functions.php",
+      "wp-config.php"
+    ],
+    "requireFiles": [
+      "**/style.css"
+    ],
+    "contains": [
+      {
+        "file": "style.css",
+        "text": "Theme Name:"
+      }
+    ],
+    "weights": {
+      "file": 0.3,
+      "content": 0.3
+    },
+    "threshold": 0.6
+  },
+  "devServer": {
+    "command": "npx wp-env start",
+    "url": "http://localhost:8888",
+    "timeoutSec": 300,
+    "alternatives": [
+      {
+        "when": ".ddev/config.yaml",
+        "command": "ddev start",
+        "url": "http://localhost"
+      },
+      {
+        "when": ".lando.yml",
+        "command": "lando start",
+        "url": "http://localhost"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "template-comments",
+      "marker": "aotus-src"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "**/template-parts/**/*.php"
+    ],
+    "exclude": [
+      "wp-content/plugins/**",
+      "wp-admin/**",
+      "wp-includes/**"
+    ],
+    "kind": "wp-template-part"
+  },
+  "styling": [
+    {
+      "glob": "*.php",
+      "kind": "template-class"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "style.css"
+    }
+  ],
+  "helpers": [
+    {
+      "id": "wordpress-aotus-source",
+      "description": "Must-use plugin that marks each rendered template with <!-- aotus-src: path:1:1 --> comments.",
+      "files": [
+        "aotus-source-wordpress.php"
+      ],
+      "install": "wordpress-mu-plugin",
+      "devGuard": "WP_DEBUG is true and wp_get_environment_type() is \"local\" or \"development\""
+    }
+  ],
+  "stripCheck": {
+    "build": [],
+    "outputGlobs": [
+      "**/*.html"
+    ]
+  },
+  "readOnly": [
+    {
+      "glob": "wp-admin/**",
+      "message": "WordPress core is never edited."
+    },
+    {
+      "glob": "wp-includes/**",
+      "message": "WordPress core is never edited."
+    },
+    {
+      "glob": "wp-content/uploads/**",
+      "message": "Edit this content in the WordPress editor."
+    },
+    {
+      "glob": "wp-content/plugins/**",
+      "message": "Plugins are not edited from Design Mode; change the theme instead."
+    }
+  ],
+  "promote": {
+    "routeFile": "page-{kebab}.php",
+    "indexFile": "front-page.php",
+    "componentFile": "template-parts/{kebab}.php",
+    "assetDir": "assets/images/",
+    "assetUrl": "/wp-content/themes/{theme}/assets/images/",
+    "fontDir": "fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "assets/css/fonts.css",
+    "motion": "css",
+    "rules": "Write a page template with get_header()/get_footer() and template parts via get_template_part(). Enqueue fonts.css in functions.php. Paths are relative to the theme folder."
+  },
+  "editRulesFile": "skills/wordpress-classic-design/SKILL.md"
+}
