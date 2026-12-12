@@ -10,5 +10,17 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "functions.php": "<?php\nadd_theme_support('title-tag');\n",
+    "index.php": "<?php get_header(); ?>\n<main><?php the_content(); ?></main>\n",
+    "style.css": "/*\nTheme Name: Acme Classic\nVersion: 1.0\n*/\n",
+    "template-parts/content.php": "<article>\n  <h2><?php the_title(); ?></h2>\n</article>\n"
+  },
+  "production": {
+    "index.html": "<!doctype html><main><article><h2>Post</h2></article></main>\n"
+  },
+  "rendered": {
+    "index.html": "<!-- aotus-src: index.php:2:1 --><main><!-- aotus-src: template-parts/content.php:1:1 --><article><h2 id=\"title\">Post</h2></article></main><footer id=\"foot\">Footer</footer>\n"
+  }
 }
